@@ -61,6 +61,10 @@ extract:
         docker export extract -o rootfs.tar
         docker rm -f extract
 
+
+initramfs:
+		sudo ./create-initramfs.sh
+
 # Allocate a 2GB disk image, then extract the rootfs.tar from the
 # container into it the filesystem
 image:
