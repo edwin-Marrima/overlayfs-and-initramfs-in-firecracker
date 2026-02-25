@@ -50,7 +50,7 @@ func setHostname(hostname string) error {
 	}
 	return nil
 }
-func mount(target, filesystemType string, flags int) {
+func mount(target, filesystemType string, flags uintptr) {
 	if _, err := os.Stat(target); err != nil {
 		if os.IsNotExist(err) {
 			err := os.MkdirAll(target, 0755)
@@ -59,7 +59,7 @@ func mount(target, filesystemType string, flags int) {
 			}
 		}
 	}
-	err := unix.Mount(filesystemType, target, flags, nil)
+	err := unix.Mount("none", target, filesystemType, flags, "")
 	if err != nil {
 		log.Printf("%s", fmt.Errorf("error mounting '%s', error: %s", target, err))
 	}

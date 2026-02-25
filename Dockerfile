@@ -1,4 +1,4 @@
-FROM golang:1.25-alpine as build
+FROM golang:1.25-alpine AS build
 
 WORKDIR /go/src/github.com/edwin-Marrima/overlayfs-and-initramfs-in-firecracker/init
 COPY init .
