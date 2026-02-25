@@ -1,6 +1,6 @@
 .PHONY: init-local root all start boot extract image
 
-all: root extract image
+all: root extract image initramfs
 
 export arch="x86_64"
 

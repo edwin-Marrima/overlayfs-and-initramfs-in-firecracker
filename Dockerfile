@@ -3,7 +3,7 @@ FROM golang:1.25-alpine as build
 WORKDIR /go/src/github.com/edwin-Marrima/overlayfs-and-initramfs-in-firecracker/init
 COPY init .
 
-RUN go build --tags netgo --ldflags '-s -w -extldflags "-lm -lstdc++ -static"' -o init main.go
+RUN go build --tags netgo --ldflags '-s -w -extldflags "-lm -lstdc++ -static"' -o init init.go
 
 FROM alpine:3.20
 
