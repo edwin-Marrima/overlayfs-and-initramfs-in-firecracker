@@ -10,7 +10,7 @@ for dir in bin dev etc home mnt proc sys usr; do
 done
 
 cp busybox ${INITRAMFS_WORK_DIR}/bin/busybox
-cp initramfs.sh ${INITRAMFS_WORK_DIR}/init
+cp initramfs-script.sh ${INITRAMFS_WORK_DIR}/init
 ls $INITRAMFS_WORK_DIR
 chmod +x ${INITRAMFS_WORK_DIR}/init
 
