@@ -79,6 +79,7 @@ image:
         sudo umount $$TMP :/
         dd if=/dev/zero of=overlay.ext4 bs=1M count=5120 ;\
         mkfs.ext4 overlay.ext4
+        chmod +x overlay.ext4
 
 # Start a firecracker process, ready for commands
 start:

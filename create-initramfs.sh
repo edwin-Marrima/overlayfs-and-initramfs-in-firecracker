@@ -20,5 +20,6 @@ find . -print0 | cpio --null --create --verbose --format=newc > /tmp/initrd.cpio
 popd > /dev/null
 
 mv /tmp/initrd.cpio initrd.cpio
+chmod +x initrd.cpio
 rm -rf /tmp/initrd.cpio
 rm -rf ${INITRAMFS_WORK_DIR}
