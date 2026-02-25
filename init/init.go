@@ -5,6 +5,7 @@ import (
 	"log"
 	"os"
 	"os/exec"
+	"syscall"
 
 	"golang.org/x/sys/unix"
 )
@@ -21,10 +22,7 @@ func main() {
 	mount("/dev/shm", "tmpfs", 0)
 	mount("/sys", "sysfs", 0)
 	mount("/sys/fs/cgroup", "cgroup", 0)
-	err := setHostname("dev-test")
-	if err != nil {
-		panic(err)
-	}
+	setHostname("overlay-initramfs-lab")
 
 	cmd := exec.Command("/bin/sh")
 	cmd.Env = append(cmd.Env, paths)
@@ -32,7 +30,7 @@ func main() {
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 
-	err = cmd.Start()
+	err := cmd.Start()
 	if err != nil {
 		panic(fmt.Sprintf("could not start /bin/sh, error: %s", err))
 	}
@@ -42,15 +40,13 @@ func main() {
 		panic(fmt.Sprintf("could not wait for /bin/sh, error: %s", err))
 	}
 }
-func setHostname(hostname string) error {
-	cmd := exec.Command("hostname", hostname)
-	err := cmd.Run()
+func setHostname(hostname string) {
+	err := syscall.Sethostname([]byte(hostname))
 	if err != nil {
-		return fmt.Errorf("failed setting hostname: %s", err.Error())
+		panic(fmt.Sprintf("cannot set hostname to %s, error: %s", hostname, err))
 	}
-	return nil
 }
-func mount(target, filesystemType string, flags int) {
+func mount(target, filesystemType string, flags uintptr) {
 	if _, err := os.Stat(target); err != nil {
 		if os.IsNotExist(err) {
 			err := os.MkdirAll(target, 0755)
@@ -59,7 +55,7 @@ func mount(target, filesystemType string, flags int) {
 			}
 		}
 	}
-	err := unix.Mount(filesystemType, target, flags, nil)
+	err := unix.Mount("none", target, filesystemType, flags, "")
 	if err != nil {
 		log.Printf("%s", fmt.Errorf("error mounting '%s', error: %s", target, err))
 	}
